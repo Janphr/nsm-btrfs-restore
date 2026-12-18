@@ -89,3 +89,32 @@ and the filesystem metadata tells us which old extent belongs to which file and 
 - Encrypted about 780,000 files in under 3 hours.
 - Installed **persistence**: it tried to run again every night at 00:00 for weeks afterwards.
   Never start the old DSM installation with network access again; reinstall from scratch.
+
+## Indicators of compromise (attack of 2026-08-21)
+
+Check your NAS, router and firewall logs for these. The program below contained no
+victim-specific data (the victim ID is assigned by the server at registration), so the hashes
+should match other victims of the same campaign.
+
+| what | value |
+|---|---|
+| C2 server (mTLS over HTTPS) | `45.74.7.105`, port `58595` (as of August 2026; addresses get reassigned) |
+| dropper file name | `soc-sim-universal.run` (shell script + embedded tar.gz), placed on a volume, run as root |
+| dropper SHA-256 | `4d4e81e4a51123e8f712e86fdc2900ae86bfcea6fc150e1ccf13bd12f702dc2c` |
+| config next to it | `soc-sim.json` |
+| log it writes | `lab-full.log` next to the dropper |
+| encrypted file suffix | `.nsm` (footer ends in `HARR`) |
+| ransom notes | `READ_ME_UNLOCK_FILES.txt` (and `.html`), DSM login wallpaper replaced |
+| persistence | entry in `/etc/crontab`, runs daily at 00:00 |
+| Go module path in the binaries | `angltip/soc-sim` |
+
+Embedded lockers (Go binaries, unpacked from the dropper, one per CPU architecture):
+
+| file | SHA-256 |
+|---|---|
+| `locker.386` | `036156c4ae837c58ba032151bde611847c7f3da12c83e791e7dfa1fa2aabaf53` |
+| `locker.amd64` | `3623012774664202b53341585ee117ebfe7398f0386ed1fc0da1ba7ee1622cee` |
+| `locker.arm5` | `8f555a8a047131ae7095a8419da2ebb4d6ae17e7a59cb3a6671b11b744046864` |
+| `locker.arm64` | `ab750c0ffe58812924c8bb75f2639be0541e06c61dcfb15b21b1d8064d8c7904` |
+| `locker.arm7` | `32a7447ebe5820afc799dbf3b4682d7202429acf35d3574eb0f0e672cc9e9cfb` |
+| `locker.mips` | `3413c325031b3657a14ec0c9d607d59324539ac389422bb7ecb945411da3a3c0` |

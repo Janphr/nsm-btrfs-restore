@@ -31,6 +31,8 @@ put each file back together and verify the result. Details: [docs/FORMAT.md](doc
 - [ ] You can read at least one drive on a PC (Linux, or Windows with WSL2).
 
 Check a file: the last 4 bytes of an encrypted file are `HARR` (`tail -c 4 file.nsm`).
+File names, hashes and the C2 address of one attack are listed in
+[docs/FORMAT.md](docs/FORMAT.md#indicators-of-compromise-attack-of-2026-08-21).
 
 ## Before anything else
 
