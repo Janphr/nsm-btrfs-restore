@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-journal
+# never commit anything from a real case
+work/
+reports/
+samples/
+*.nsm
+*.hrr
+READ_ME_UNLOCK_FILES*
